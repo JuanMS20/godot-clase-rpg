@@ -5,9 +5,9 @@ extends CharacterBody3D
 ## ============================================================
 
 # --- MOVIMIENTO ---
-const SPEED : float = 5.0
-const JUMP_VELOCITY : float = 4.5
-const SPRINT_MULT : float = 1.8
+const SPEED : float = 4.0
+const JUMP_VELOCITY : float = 6.0
+const SPRINT_MULT : float = 1.5
 var gravity : float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var is_sprinting : bool = false
 

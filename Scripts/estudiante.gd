@@ -8,8 +8,8 @@ extends CharacterBody3D
 ## ============================================================
 
 # Velocidad de movimiento (cámbiala y prueba)
-const SPEED : float = 5.0
-const JUMP_VELOCITY : float = 4.5
+const SPEED : float = 4.0
+const JUMP_VELOCITY : float = 6.0
 
 @onready var camera : Camera3D = $Camera3D
 
