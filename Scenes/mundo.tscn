@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://claoyvl782ksq"]
+
+[ext_resource type="Texture2D" uid="uid://cgphrbo0diibg" path="res://Textures/rocky_terrain_02_diff_4k.jpg" id="1_uqtxj"]
+[ext_resource type="PackedScene" uid="uid://cpxle3usnkhqf" path="res://Scenes/player.tscn" id="3_gqidu"]
+[ext_resource type="Texture2D" uid="uid://ce5mb7g0ogylx" path="res://Materials/Sky/citrus_orchard_road_puresky_4k.exr" id="4_glouy"]
+[ext_resource type="PackedScene" uid="uid://dpgltgb57an46" path="res://Scenes/explosive.tscn" id="5_yf8a8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqtxj"]
+albedo_texture = ExtResource("1_uqtxj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46qel"]
+resource_local_to_scene = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mvqpd"]
+material = SubResource("StandardMaterial3D_46qel")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2y0my"]
+size = Vector3(2, 2, 0.1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_52h6j"]
+panorama = ExtResource("4_glouy")
+
+[sub_resource type="Sky" id="Sky_46qel"]
+sky_material = SubResource("PanoramaSkyMaterial_52h6j")
+
+[sub_resource type="Environment" id="Environment_2y0my"]
+background_mode = 2
+sky = SubResource("Sky_46qel")
+
+[node name="Mundo" type="Node3D" unique_id=1672293744]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1521023730]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=118561765]
+material_override = SubResource("StandardMaterial3D_uqtxj")
+mesh = SubResource("PlaneMesh_mvqpd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1819966173]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_2y0my")
+
+[node name="Player" parent="." unique_id=1608849890 instance=ExtResource("3_gqidu")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.05, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=863800901]
+environment = SubResource("Environment_2y0my")
+
+[node name="Explosive" parent="." unique_id=198487663 instance=ExtResource("5_yf8a8")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, 0.10087022, 0.007801625, 0.36302406)

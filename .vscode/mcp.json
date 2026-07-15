@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "godot": {
+            "command": "godot-mcp",
+            "args": [],
+            "env": {
+                "GODOT_PATH": "C:\\Users\\ASUS\\bin\\godot.exe",
+                "GOPEAK_TOOL_PROFILE": "compact"
+            }
+        }
+    }
+}
